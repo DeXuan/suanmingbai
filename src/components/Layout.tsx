@@ -67,7 +67,7 @@ export default function Layout(): ReactNode {
   return (
     <div className={styles.shell}>
       <header className={styles.header} data-app-header>
-        <NavLink to="/" className={styles.brand} aria-label="算明白首页">
+        <NavLink to="/" className={styles.brand} aria-label="算明白 政策计算器 首页">
           <span className={styles.logo} aria-hidden="true">
             算
           </span>
