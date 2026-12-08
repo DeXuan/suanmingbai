@@ -83,7 +83,7 @@ src/
 
 ## 数据服务（PostgreSQL）
 
-方案快照通过同源 `/toolapi` 写入 PostgreSQL（服务端代码见 `tool-data-service/`）：
+方案快照通过同源 `/toolapi` 写入 PostgreSQL（服务端代码：[tool-data-service](https://github.com/DeXuan/tool-data-service)）：
 
 - 匿名签名 Cookie（`tool_uid`）区分用户，无账号体系；
 - 表 `calc_snapshots` 保存 input/outcome JSONB，每个计算器最多 5 条；
