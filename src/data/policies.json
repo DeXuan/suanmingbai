@@ -1,0 +1,227 @@
+{
+  "version": "2026-12",
+  "updatedAt": "2026-12-08",
+  "sources": {
+    "medical": ["mp-20261021-medical-outpatient-fusion.html"],
+    "housingFund": ["mp-20261015-housing-fund-rate-v2.html"],
+    "incomeTax": ["mp-20261101-ai-tax-filing-fusion.html"],
+    "subsidy": ["mp-20261012-ai-guobu-1111-calc.html", "mp-20261008-ai-phone-buy-guide.html"],
+    "pension": ["mp-20261022-ai-delayed-retirement.html", "mp-20261017-ai-pension-three-tier-gap.html"],
+    "yearEndBonus": ["mp-20261011-ai-year-end-bonus.html"],
+    "longTermCare": ["mp-20261101-ai-long-term-care-fusion.html"],
+    "settlement": ["mp-20261011-sh-points-120.html"],
+    "mortgagePrepay": ["mp-20261028-ai-prepay-mortgage.html"],
+    "housingFundWithdraw": ["mp-20261024-ai-housing-fund-withdraw.html"],
+    "mortgageRate": [
+      "中国人民银行公告〔2019〕第30号（存量浮动利率贷款定价基准转换为LPR）",
+      "5 年期以上 LPR 为参考值，以全国银行间同业拆借中心每月公布为准"
+    ],
+    "maternityAllowance": [
+      "《中华人民共和国社会保险法》第五十六条",
+      "《女职工劳动保护特别规定》（国务院令第619号）第七条、第八条",
+      "地方奖励假天数与差额补足规则以各省人口与计划生育条例、生育保险办法为准"
+    ],
+    "unemploymentBenefit": [
+      "《中华人民共和国社会保险法》第四十五条、第四十六条、第四十八条"
+    ],
+    "workInjury": [
+      "《工伤保险条例》第三十五条、第三十六条、第三十七条、第六十四条"
+    ],
+    "medicalAccount": [
+      "《关于建立健全职工基本医疗保险门诊共济保障机制的指导意见》（国办发〔2021〕14号）"
+    ]
+  },
+  "medical": {
+    "jiangxi": {
+      "region": "江西（统筹区内）",
+      "deductible": 300,
+      "rates": [85, 65, 55],
+      "retiredBonus": 5,
+      "cap": { "active": 2000, "retired": 3000 },
+      "note": "省内统筹区内一级机构支付比例可上浮约 20 个百分点、二级约 5 个百分点。",
+      "source": "mp-20261021-medical-outpatient-fusion.html"
+    },
+    "shanghai": {
+      "region": "上海",
+      "deductible": 500,
+      "rates": [80, 75, 70],
+      "retiredBonus": 0,
+      "cap": { "active": 670000, "retired": 670000 },
+      "note": "上海为「自负段 + 统筹封顶」，67 万元为统筹基金总支出（含住院）封顶，非门诊单独限额。",
+      "source": "mp-20261021-medical-outpatient-fusion.html"
+    },
+    "huludao": {
+      "region": "辽宁葫芦岛南票区",
+      "deductible": 300,
+      "rates": [60, 55, 50],
+      "retiredBonus": 0,
+      "cap": { "active": 3000, "retired": 3000 },
+      "note": "年度限额 3000 元。",
+      "source": "mp-20261021-medical-outpatient-fusion.html"
+    }
+  },
+  "incomeTaxBrackets": [
+    { "limit": 36000, "rate": 0.03, "deduct": 0 },
+    { "limit": 144000, "rate": 0.1, "deduct": 2520 },
+    { "limit": 300000, "rate": 0.2, "deduct": 16920 },
+    { "limit": 420000, "rate": 0.25, "deduct": 31920 },
+    { "limit": 660000, "rate": 0.3, "deduct": 52920 },
+    { "limit": 960000, "rate": 0.35, "deduct": 85920 },
+    { "limit": null, "rate": 0.45, "deduct": 181920 }
+  ],
+  "basicDeduction": 60000,
+  "subsidyRules": {
+    "fridge": { "label": "冰箱", "rate": 0.15, "maxAmount": 1500, "priceLimit": 0, "requireFirstLevel": true },
+    "washer": { "label": "洗衣机", "rate": 0.15, "maxAmount": 1500, "priceLimit": 0, "requireFirstLevel": true },
+    "tv": { "label": "电视", "rate": 0.15, "maxAmount": 1500, "priceLimit": 0, "requireFirstLevel": true },
+    "air-conditioner": { "label": "空调", "rate": 0.15, "maxAmount": 1500, "priceLimit": 0, "requireFirstLevel": true },
+    "computer": { "label": "电脑", "rate": 0.15, "maxAmount": 1500, "priceLimit": 0, "requireFirstLevel": true },
+    "water-heater": { "label": "热水器", "rate": 0.15, "maxAmount": 1500, "priceLimit": 0, "requireFirstLevel": true },
+    "phone": { "label": "手机", "rate": 0.15, "maxAmount": 500, "priceLimit": 6000, "requireFirstLevel": false },
+    "tablet": { "label": "平板", "rate": 0.15, "maxAmount": 500, "priceLimit": 6000, "requireFirstLevel": false },
+    "wearable": { "label": "智能手表手环", "rate": 0.15, "maxAmount": 500, "priceLimit": 6000, "requireFirstLevel": false },
+    "glasses": { "label": "智能眼镜", "rate": 0.15, "maxAmount": 500, "priceLimit": 6000, "requireFirstLevel": false }
+  },
+  "housingFundRate": 2.6,
+  "commercialRate": 3.05,
+  "pensionMonths": {
+    "50": 195,
+    "55": 170,
+    "60": 139
+  },
+  "bonusMonthlyBrackets": [
+    { "limit": 3000, "rate": 0.03, "deduct": 0 },
+    { "limit": 12000, "rate": 0.1, "deduct": 210 },
+    { "limit": 25000, "rate": 0.2, "deduct": 1410 },
+    { "limit": 35000, "rate": 0.25, "deduct": 2660 },
+    { "limit": 55000, "rate": 0.3, "deduct": 4410 },
+    { "limit": 80000, "rate": 0.35, "deduct": 7160 },
+    { "limit": null, "rate": 0.45, "deduct": 15160 }
+  ],
+  "longTermCare": {
+    "minimumLevel": 3,
+    "capRatio": 0.5,
+    "reimburseRatio": { "employee": 0.7, "resident": 0.5 },
+    "note": "起步阶段仅保障重度失能（3 级及以上）；年度支付上限按当地上年度居民人均可支配收入的 50% 测算，各试点城市按服务类型另设支付标准，本测算统一按参保类型比例估算。",
+    "source": "mp-20261101-ai-long-term-care-fusion.html"
+  },
+  "settlement": {
+    "standardScore": 120,
+    "age": {
+      "fullScore": 30,
+      "fullScoreAge": 43,
+      "baseScore": 5,
+      "baseAgeFrom": 56,
+      "baseAgeTo": 60,
+      "incrementPerYearYounger": 2
+    },
+    "education": {
+      "college": 50,
+      "bachelor": 60,
+      "bachelorDegree": 90,
+      "master": 100,
+      "doctor": 110
+    },
+    "socialPerYear": 3,
+    "socialBaseTiers": {
+      "below-0.8": 0,
+      "0.8-1": 25,
+      "1-2": 50,
+      "2-3": 100,
+      "3-plus": 120
+    },
+    "title": {
+      "none": 0,
+      "level5": 15,
+      "level4": 30,
+      "level3": 60,
+      "intermediate": 100,
+      "senior": 140
+    },
+    "tax": { "perAmount": 100000, "points": 10, "maxPoints": 100 },
+    "award": { "none": 0, "municipalSpecial": 30, "municipal": 60, "provincial": 110 },
+    "violation": { "none": 0, "administrative": 50, "criminal": 150 },
+    "note": "以上海《居住证积分管理办法》为参考基准（标准分 120 分）：年龄 56–60 周岁积 5 分、每减少 1 岁加 2 分、最高 30 分；学历与职称二选一取高、不叠加；社保每满 1 年积 3 分；社保基数按最近 4 年累计 36 个月分档（3 倍档为近 3 年累计 24 个月）。",
+    "source": "mp-20261011-sh-points-120.html"
+  },
+  "mortgagePrepay": {
+    "note": "按等额本息剩余贷款测算；可填写提前还款违约金比例（常见为提前还款金额的 2%–5%，以贷款合同为准），输出扣除违约金后的净节省。未考虑银行最低还款额与后续利率调整。",
+    "source": "mp-20261028-ai-prepay-mortgage.html"
+  },
+  "housingFundWithdraw": {
+    "rentMonthlyCap": { "shanghai": 3000, "beijing": 2000, "shenzhen": null, "other": null },
+    "shenzhenRatio": 0.8,
+    "cityNotes": {
+      "shanghai": "上海 3000 元/月为公开报道参考值，未核实到政策文号，请以当地公积金中心公布为准",
+      "beijing": "北京 2026-08-08 起试点直付房租，无发票每月 2000 元（知识库文章口径）",
+      "shenzhen": "深圳无房职工按月缴存额的 80% 提取，多子女家庭 100%",
+      "other": "其他城市差异较大，请填写当地租房月提取限额"
+    },
+    "note": "租房提取按城市月度上限 × 12 且不超过账户余额；购房提取不超过实际购房支出；还贷提取不超过当年还款额。国家层面只规定提取情形，具体额度由各地公积金管理委员会确定。",
+    "source": "mp-20261024-ai-housing-fund-withdraw.html"
+  },
+  "mortgageRate": {
+    "lpr5y": 3.5,
+    "lprNote": "5 年期以上 LPR 3.5%（知识库 2026-10-20 公布口径，已连续 17 个月持平）；每月 20 日由全国银行间同业拆借中心公布，办理前请核对最新值。",
+    "pointUnit": 0.01,
+    "note": "新利率 = 5 年期以上 LPR + 基点 ÷ 100；按剩余本金与剩余期数重算等额本息月供，假设剩余期限内利率不变。重定价日只决定新利率生效时点（通常为每年 1 月 1 日或放款对应日），不改变本次测算口径。",
+    "source": "中国人民银行公告〔2019〕第30号（存量浮动利率贷款定价基准转换为LPR）",
+    "sources": [
+      "中国人民银行公告〔2019〕第30号（存量浮动利率贷款定价基准转换为LPR）",
+      "mp-20261020-ai-mortgage-repricing.html"
+    ]
+  },
+  "maternityAllowance": {
+    "baseLeaveDays": 98,
+    "defaultLeaveDays": 158,
+    "cesareanExtraDays": 15,
+    "multiplesExtraDaysPerBaby": 15,
+    "defaultUnitAverageWage": 8500,
+    "note": "津贴 = 单位上年度职工月平均工资 ÷ 30 × 产假天数（《社会保险法》第五十六条、国令第619号第七条）。默认 158 天 = 国家 98 天基础产假 + 常见地方奖励假 60 天，各省奖励假天数不同，请按参保地填写实际天数；剖宫产等难产另加 15 天，多胞胎每多生育 1 个婴儿加 15 天。津贴低于本人产假前工资时，差额由用人单位补足（地方生育保险办法规定，各省执行口径略有差异）。",
+    "source": "《中华人民共和国社会保险法》第五十六条；《女职工劳动保护特别规定》（国务院令第619号）第七条、第八条",
+    "sources": [
+      "《中华人民共和国社会保险法》第五十六条",
+      "《女职工劳动保护特别规定》（国务院令第619号）第七条、第八条",
+      "地方奖励假天数与差额补足规则以各省人口与计划生育条例、生育保险办法为准"
+    ]
+  },
+  "unemploymentBenefit": {
+    "minContributionYears": 1,
+    "tiers": [
+      { "minYears": 1, "maxYears": 5, "months": 12 },
+      { "minYears": 5, "maxYears": 10, "months": 18 },
+      { "minYears": 10, "maxYears": null, "months": 24 }
+    ],
+    "defaultMonthlyStandard": 2000,
+    "note": "月标准由省级人民政府确定，不得低于城市居民最低生活保障标准（《社会保险法》第四十七条），本库 2000 元/月为参考值，请填入参保地现行标准。部分地区按领取阶段递减发放（如上海前 12 个月与后续月份标准不同），本测算按月标准统一折算。领取期间参加职工基本医疗保险，应当缴纳的基本医疗保险费从失业保险基金中支付，个人不缴费（第四十八条）。",
+    "source": "《中华人民共和国社会保险法》第四十五条、第四十六条、第四十八条",
+    "sources": ["《中华人民共和国社会保险法》第四十五条、第四十六条、第四十八条"]
+  },
+  "workInjury": {
+    "monthRatios": {
+      "1": 27,
+      "2": 25,
+      "3": 23,
+      "4": 21,
+      "5": 18,
+      "6": 16,
+      "7": 13,
+      "8": 11,
+      "9": 9,
+      "10": 7
+    },
+    "wageFloorRatio": 0.6,
+    "wageCeilingRatio": 3,
+    "note": "一次性伤残补助金 = 本人工资 × 月数，1~10 级对应 27/25/23/21/18/16/13/11/9/7 个月（《工伤保险条例》第三十五至三十七条）。本人工资指受伤前 12 个月平均月缴费工资，高于统筹地区职工平均工资 300% 的按 300% 计，低于 60% 的按 60% 计（第六十四条）。一次性工伤医疗补助金与一次性伤残就业补助金由各省规定标准，未计入本测算。",
+    "source": "《工伤保险条例》第三十五条、第三十六条、第三十七条、第六十四条",
+    "sources": ["《工伤保险条例》第三十五条、第三十六条、第三十七条、第六十四条"]
+  },
+  "medicalAccount": {
+    "personalRate": 2,
+    "defaultUnitRate": 0,
+    "defaultRetireMonthly": 100,
+    "note": "在职：个人缴费 2% 全部划入个人账户，单位缴费部分按当地比例划入；2021 年门诊共济改革（国办发〔2021〕14号）后，多数城市单位缴费不再划入个人账户、全部计入统筹基金，故单位划入比例默认 0。退休：按当地定额划入（各地 50~150 元/月不等），本库 100 元/月为参考值。个人账户可用于支付本人及配偶、父母、子女在定点医药机构发生的个人负担费用（家庭共济）。",
+    "source": "《关于建立健全职工基本医疗保险门诊共济保障机制的指导意见》（国办发〔2021〕14号）",
+    "sources": ["《关于建立健全职工基本医疗保险门诊共济保障机制的指导意见》（国办发〔2021〕14号）"]
+  }
+}

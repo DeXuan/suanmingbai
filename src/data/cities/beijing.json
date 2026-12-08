@@ -1,0 +1,68 @@
+{
+  "city": "beijing",
+  "name": "北京",
+  "version": "2026-12",
+  "updatedAt": "2026-12-08",
+  "confidence": "medium",
+  "sources": [
+    "北京市医疗保障局：职工基本医疗保险门诊共济保障政策（在职门诊起付线 1800 元/年，社区 90%、非社区 70%）",
+    "北京住房公积金管理中心：首套住房贷款最高额度 120 万元（与缴存年限挂钩）、5 年以上首套利率 2.6%",
+    "北京市统计局：2023 年全口径城镇单位就业人员月平均工资 11761 元/月",
+    "《北京市积分落户管理办法》（北京市人民政府，年度排名制）",
+    "《个人所得税专项附加扣除暂行办法》（国发〔2018〕41 号）",
+    "《国务院关于提高个人所得税有关专项附加扣除标准的通知》（国发〔2023〕13 号）"
+  ],
+  "notes": [
+    "整体 confidence=medium：医保起付线与报销比例为官方口径（high），公积金贷款额度、社平工资为参考值。",
+    "医保：北京按「社区 / 非社区」而非医院等级划分，level1 映射社区 90%，level2/level3 映射非社区 70%（在职）；退休起付线 1300 元/年、非社区 85%，本库 retiredBonus 置 0。",
+    "医保：cap 置 null —— 北京门诊年度最高支付限额（2023 年改革后是否取消门诊封顶）未核实，以现行办法为准。",
+    "公积金：首套家庭 120 万元为参考口径；北京额度与缴存年限挂钩（每满 1 年可贷 10 万元、最高 120 万元），不设单/双人分档，故 maxLoanSingle 置 null；北京无补充公积金制度；租房提取 2000 元/月来自知识库文章（2026-08-08 起试点直付房租、无发票口径）。",
+    "社平工资：11761 元为 2023 年度全口径口径（社保缴费基数依据），2024 年及以后年度未核实。",
+    "积分落户：北京为年度排名制、无固定分数线，与上海 120 分制不可比，settlement 置 null。",
+    "长护险：仅收录统计口径的居民人均可支配收入（2023 年），待遇支付比例未核实。"
+  ],
+  "params": {
+    "medical": {
+      "deductible": 1800,
+      "rates": {
+        "level1": 90,
+        "level2": 70,
+        "level3": 70
+      },
+      "cap": null,
+      "retiredBonus": 0,
+      "note": "北京按「社区 / 非社区」划分：在职门诊起付线 1800 元/年，社区 90%、非社区 70%；退休起付线 1300 元/年、非社区 85%。本表 level1=社区，level2/level3=非社区。门诊年度限额口径未核实。"
+    },
+    "housingFund": {
+      "maxLoan": 1200000,
+      "maxLoanSingle": null,
+      "maxLoanWithSupplement": null,
+      "rate": 2.6,
+      "rentWithdrawMonthlyCap": 2000
+    },
+    "incomeTax": {
+      "basicDeduction": 60000,
+      "specialDeductions": {
+        "childEducation": 24000,
+        "infantCare": 24000,
+        "elderCareOnly": 36000,
+        "elderCareShared": 18000,
+        "housingLoan": 12000,
+        "housingRent": {
+          "tier1": 18000,
+          "tier2": 13200,
+          "tier3": 9600
+        },
+        "continuingEducation": 4800,
+        "certificate": 3600
+      }
+    },
+    "socialAverageWage": 11761,
+    "settlement": null,
+    "longTermCare": {
+      "residentDisposableIncome": 81752,
+      "reimbursementRate": null,
+      "note": "居民人均可支配收入为 2023 年北京统计公报口径；长护险待遇按评估等级与服务形式差别支付，本库未提供统一比例。"
+    }
+  }
+}

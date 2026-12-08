@@ -1,0 +1,43 @@
+.wrap { display: flex; flex-direction: column; gap: 18px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.actions :global(.btn) { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.primary {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 20px 22px; border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+.primaryLabel { font-size: 13px; color: var(--text2); font-weight: 600; }
+.primaryValue { font-size: 32px; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+.lines { margin: 0; display: flex; flex-direction: column; }
+.row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 10px 4px; border-bottom: 1px dashed var(--border);
+}
+.row:last-child { border-bottom: none; }
+.row dt { color: var(--text2); font-size: 14px; display: flex; align-items: baseline; gap: 8px; }
+.row dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
+.highlight dt, .highlight dd { color: var(--accent); }
+.highlight dd { font-size: 17px; }
+.hint { font-size: 11px; color: var(--text3); font-weight: 400; }
+.notes { padding: 14px 16px; border-radius: 12px; background: var(--card2); border: 1px solid var(--border); }
+.notes h3 { font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+.notes ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.notes li { font-size: 12.5px; color: var(--text2); line-height: 1.7; }
+
+/* 打印：隐藏操作按钮，保证结果区完整呈现、避免跨页断裂 */
+@media print {
+  .wrap { display: block; }
+  .actions { display: none !important; }
+  .primary,
+  .row,
+  .notes {
+    break-inside: avoid;
+  }
+  .primary {
+    box-shadow: none;
+    border: 1px solid #999;
+    background: #fff;
+  }
+  .notes { background: #fff; border-color: #999; }
+}

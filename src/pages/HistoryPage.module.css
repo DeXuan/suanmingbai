@@ -1,0 +1,89 @@
+.clearBtn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: color-mix(in srgb, var(--danger) 8%, var(--card));
+  color: var(--danger);
+}
+.clearBtn:hover {
+  border-color: var(--danger);
+}
+.empty {
+  padding: 28px 22px;
+  text-align: center;
+}
+.empty p {
+  font-size: 15px;
+  font-weight: 600;
+}
+.emptyHint {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400 !important;
+  color: var(--text3);
+}
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.group {
+  padding: 18px 20px;
+}
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.groupHead h2 {
+  font-size: 15px;
+}
+.groupHead a {
+  font-size: 12.5px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+}
+.itemHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.itemHead strong {
+  font-size: 13.5px;
+}
+.itemHead span {
+  font-size: 10.5px;
+  color: var(--text3);
+}
+.item p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text2);
+}
+.item b {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.footerNote {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text3);
+}

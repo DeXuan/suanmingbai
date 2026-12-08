@@ -1,0 +1,64 @@
+{
+  "city": "hangzhou",
+  "name": "杭州",
+  "version": "2026-12",
+  "updatedAt": "2026-12-08",
+  "confidence": "estimate",
+  "sources": [
+    "杭州市医疗保障局：职工医保门诊统筹待遇（参考口径，起付线 300 元/年、三级 76%/二级 80%/其他 84%）",
+    "杭州住房公积金管理中心：住房公积金贷款额度（参考口径，单人 50 万元/家庭 100 万元）",
+    "杭州市统计局：城镇单位就业人员平均工资（参考值 11000 元/月，统计口径与年度待核实）",
+    "杭州市积分落户政策（现行口径未核实）",
+    "《个人所得税专项附加扣除暂行办法》（国发〔2018〕41 号）",
+    "《国务院关于提高个人所得税有关专项附加扣除标准的通知》（国发〔2023〕13 号）"
+  ],
+  "notes": [
+    "整体 confidence=estimate：医保、公积金、社平工资均为参考值，未核实到现行政策文号。",
+    "医保：起付线 300 元/年、三级 76%/二级 80%/其他 84% 为参考口径；杭州按「三级 / 二级 / 其他」划分，level1 映射其他（一级及以下/社区）84%，level2 映射二级 80%，level3 映射三级 76%。",
+    "医保：cap 置 null，门诊年度最高支付限额未核实。",
+    "公积金：单人 50 万元/家庭 100 万元为参考口径；杭州无补充公积金制度；租房提取限额未核实，置 null。",
+    "社平工资：11000 元为参考值，统计口径与年度未核实（可能为城镇非私营单位口径）。",
+    "积分落户：杭州现行落户口径（积分落户是否存续）未核实，settlement 置 null。",
+    "长护险：未收录（杭州长护险试点待遇未核实）。"
+  ],
+  "params": {
+    "medical": {
+      "deductible": 300,
+      "rates": {
+        "level1": 84,
+        "level2": 80,
+        "level3": 76
+      },
+      "cap": null,
+      "retiredBonus": 0,
+      "note": "参考口径：起付线 300 元/年，三级 76%、二级 80%、其他（一级及以下/社区）84%。杭州按「三级/二级/其他」而非标准三级划分，退休人员比例另定，以杭州市医保局公布为准。"
+    },
+    "housingFund": {
+      "maxLoan": 1000000,
+      "maxLoanSingle": 500000,
+      "maxLoanWithSupplement": null,
+      "rate": 2.6,
+      "rentWithdrawMonthlyCap": null
+    },
+    "incomeTax": {
+      "basicDeduction": 60000,
+      "specialDeductions": {
+        "childEducation": 24000,
+        "infantCare": 24000,
+        "elderCareOnly": 36000,
+        "elderCareShared": 18000,
+        "housingLoan": 12000,
+        "housingRent": {
+          "tier1": 18000,
+          "tier2": 13200,
+          "tier3": 9600
+        },
+        "continuingEducation": 4800,
+        "certificate": 3600
+      }
+    },
+    "socialAverageWage": 11000,
+    "settlement": null,
+    "longTermCare": null
+  }
+}

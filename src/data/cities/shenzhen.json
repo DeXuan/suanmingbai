@@ -1,0 +1,64 @@
+{
+  "city": "shenzhen",
+  "name": "深圳",
+  "version": "2026-12",
+  "updatedAt": "2026-12-08",
+  "confidence": "estimate",
+  "sources": [
+    "深圳市医疗保障局：职工医保普通门诊统筹待遇（参考口径，起付线 300 元/年、一级 75%/二级 65%/三级 55%）",
+    "深圳市住房公积金管理中心：住房公积金贷款额度（参考口径，单人 50 万元/家庭 90 万元）",
+    "深圳市统计局：城镇非私营单位在岗职工月平均工资（参考值 13730 元/月）",
+    "深圳市积分入户政策（年度指标/排名制）",
+    "《个人所得税专项附加扣除暂行办法》（国发〔2018〕41 号）",
+    "《国务院关于提高个人所得税有关专项附加扣除标准的通知》（国发〔2023〕13 号）"
+  ],
+  "notes": [
+    "整体 confidence=estimate：医保、公积金、社平工资均为参考值，未核实到现行政策文号。",
+    "医保：起付线 300 元/年、一级 75%/二级 65%/三级 55% 为参考口径；深圳医保分一档/二档，待遇不同，本库未区分档位。",
+    "医保：cap 置 null，门诊统筹年度限额（与参保年限、缴费基数挂钩）未核实。",
+    "公积金：单人 50 万元/家庭 90 万元为参考口径（2023 年前后），深圳近年多次上调额度，以公积金中心最新公布为准；深圳租房提取按缴存额比例计算、无统一月限额，故 rentWithdrawMonthlyCap 置 null；无补充公积金制度。",
+    "社平工资：13730 元疑为城镇非私营单位在岗职工月平均工资口径（2022 年度），非全口径，仅作参考。",
+    "积分入户：深圳为年度指标/排名制，与上海 120 分制不可比，settlement 置 null。",
+    "长护险：未收录（深圳长护险试点范围与待遇未核实）。"
+  ],
+  "params": {
+    "medical": {
+      "deductible": 300,
+      "rates": {
+        "level1": 75,
+        "level2": 65,
+        "level3": 55
+      },
+      "cap": null,
+      "retiredBonus": 0,
+      "note": "参考口径：起付线 300 元/年，一级 75%、二级 65%、三级 55%。深圳医保分一档/二档，本表未区分档位，退休人员比例另定，以深圳市医保局公布为准。"
+    },
+    "housingFund": {
+      "maxLoan": 900000,
+      "maxLoanSingle": 500000,
+      "maxLoanWithSupplement": null,
+      "rate": 2.6,
+      "rentWithdrawMonthlyCap": null
+    },
+    "incomeTax": {
+      "basicDeduction": 60000,
+      "specialDeductions": {
+        "childEducation": 24000,
+        "infantCare": 24000,
+        "elderCareOnly": 36000,
+        "elderCareShared": 18000,
+        "housingLoan": 12000,
+        "housingRent": {
+          "tier1": 18000,
+          "tier2": 13200,
+          "tier3": 9600
+        },
+        "continuingEducation": 4800,
+        "certificate": 3600
+      }
+    },
+    "socialAverageWage": 13730,
+    "settlement": null,
+    "longTermCare": null
+  }
+}

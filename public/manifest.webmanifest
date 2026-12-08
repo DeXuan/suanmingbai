@@ -1,0 +1,18 @@
+{
+  "name": "算明白",
+  "short_name": "算明白",
+  "description": "医保、公积金、个税、国补、养老金政策计算器。数据永不离开你的浏览器。",
+  "start_url": "/web/suanmingbai/",
+  "scope": "/web/suanmingbai/",
+  "display": "standalone",
+  "background_color": "#0b0f18",
+  "theme_color": "#0b0f18",
+  "icons": [
+    {
+      "src": "/web/suanmingbai/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
