@@ -1,9 +1,10 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import {
   CALCULATOR_NAMES,
   clearAllHistory,
+  fetchAllHistory,
   readAllHistory,
   type CalculatorKey,
 } from '../hooks/useCalcHistory';
@@ -28,12 +29,22 @@ const PATH_BY_KEY: Record<CalculatorKey, string> = {
   'medical-account': '/medical-account',
 };
 
-/** 历史记录页：汇总 sessionStorage 中全部计算器的方案快照 */
+/** 历史记录页：汇总服务端与本地的全部计算器方案快照 */
 export default function HistoryPage(): ReactNode {
   const [groups, setGroups] = useState(() => readAllHistory());
 
+  useEffect(() => {
+    let cancelled = false;
+    void fetchAllHistory().then((result) => {
+      if (!cancelled) setGroups(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const refresh = useCallback(() => {
-    setGroups(readAllHistory());
+    void fetchAllHistory().then(setGroups);
   }, []);
 
   const handleClearAll = useCallback(() => {
@@ -48,7 +59,7 @@ export default function HistoryPage(): ReactNode {
     <div>
       <PageHeader
         title="历史记录"
-        desc="本次会话内保存的所有方案快照（仅存于 sessionStorage，关闭标签页即清空）。"
+        desc="保存在本站 PostgreSQL 的方案快照（匿名 Cookie 区分用户，本地保留会话缓存）。"
       >
         {total > 0 ? (
           <button type="button" className={styles.clearBtn} onClick={handleClearAll}>

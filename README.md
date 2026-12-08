@@ -2,7 +2,7 @@
 
 > 政策的事，算明白再说。
 
-**15 个政策计算器 + 10 城参数库**，纯浏览器本地计算、零网络请求、参数逐项标注来源。
+**15 个政策计算器 + 10 城参数库**，方案快照保存在本站 PostgreSQL（匿名 Cookie 隔离），参数逐项标注来源。
 
 [![CI](https://github.com/DeXuan/suanmingbai/actions/workflows/ci.yml/badge.svg)](https://github.com/DeXuan/suanmingbai/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -65,6 +65,7 @@ src/
 ├── lib/
 │   ├── calculators/     # 15 个纯函数计算器：(input) => CalcOutcome
 │   ├── compareColumns.ts
+│   ├── api.ts           # 同源数据服务客户端（/toolapi）
 │   ├── share.ts         # URL 分享状态编解码
 │   └── format.ts
 ├── data/
@@ -77,8 +78,17 @@ src/
 设计原则：
 
 - **计算与数据分离**：计算器是纯函数，政策参数集中在 JSON，便于核对与更新。
-- **本地优先**：无后端、无账号、无埋点；CSP `connect-src 'none'` 在浏览器层阻断外部请求。
+- **服务端持久化**：方案快照写入 PostgreSQL（同源 `/toolapi`），匿名签名 Cookie 区分用户；无账号、无第三方分析 SDK；CSP `connect-src 'self'` 仅允许同源请求。
 - **口径可追溯**：每个参数节点带 `sources`，引用知识库政策文章或法规文号。
+
+## 数据服务（PostgreSQL）
+
+方案快照通过同源 `/toolapi` 写入 PostgreSQL（服务端代码见 `tool-data-service/`）：
+
+- 匿名签名 Cookie（`tool_uid`）区分用户，无账号体系；
+- 表 `calc_snapshots` 保存 input/outcome JSONB，每个计算器最多 5 条；
+- 本地 sessionStorage 仅作为离线缓存，API 不可用时自动降级；
+- CSP 为 `connect-src 'self'`，仅允许同源请求。
 
 ## 测试与质量
 

@@ -20,11 +20,11 @@ export default function AboutPage(): ReactNode {
         <h2>隐私承诺</h2>
         <ul>
           <li>
-            <strong>纯本地计算</strong>：所有公式在浏览器执行，构建产物禁止一切外部网络请求
-            （CSP <code>connect-src 'none'</code>）。
+            <strong>浏览器内计算</strong>：所有公式在浏览器执行，页面只允许同源接口请求
+            （CSP <code>connect-src 'self'</code>）。
           </li>
           <li>
-            <strong>不收集输入</strong>：没有账号、没有埋点、没有分析 SDK。刷新页面后输入即消失。
+            <strong>匿名存储</strong>：无需账号，服务端用匿名签名 Cookie 区分数据；不向第三方发送，可随时清空。
           </li>
           <li>
             <strong>口径可查</strong>：每个计算器的参数都标注来源文章与适用地区，结果附口径说明。

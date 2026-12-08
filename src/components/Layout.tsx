@@ -77,7 +77,7 @@ export default function Layout(): ReactNode {
           </span>
         </NavLink>
         <div className={styles.headerRight}>
-          <span className={styles.badge}>本地计算</span>
+          <span className={styles.badge}>数据持久化</span>
           <button
             type="button"
             className={styles.themeBtn}
@@ -119,7 +119,7 @@ export default function Layout(): ReactNode {
       </div>
 
       <footer className={styles.footer} data-app-footer>
-        <span>所有计算在本浏览器完成 · 不收集任何输入</span>
+        <span>计算在本浏览器完成 · 快照保存于本站数据库</span>
         <span className={styles.sep}>·</span>
         <span>v0.1.0</span>
       </footer>

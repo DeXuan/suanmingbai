@@ -1,11 +1,12 @@
 /**
  * 计算方案历史管理
  *
- * 按计算器类型分 key 存 sessionStorage，最多保留 5 个方案。
- * 关闭标签页即清空，符合「不收集输入」的隐私承诺。
+ * 主存储：PostgreSQL（通过同源 /toolapi），按匿名 Cookie 隔离；
+ * 本地 sessionStorage 作为离线缓存与降级方案，最多保留 5 个方案。
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CalcOutcome, CalcSnapshot } from '../types';
+import { clearSnapshots, deleteSnapshot, fetchSnapshots, pushSnapshot } from '../lib/api';
 
 export const MAX_SNAPSHOTS = 5;
 
@@ -114,34 +115,64 @@ function nextLabel(snapshots: CalcSnapshot[]): string {
 
 export function useCalcHistory(calculatorKey: string): UseCalcHistoryResult {
   const [snapshots, setSnapshots] = useState<CalcSnapshot[]>(() => readHistory(calculatorKey));
+  const snapshotsRef = useRef<CalcSnapshot[]>(snapshots);
 
   useEffect(() => {
+    snapshotsRef.current = snapshots;
     writeHistory(calculatorKey, snapshots);
   }, [calculatorKey, snapshots]);
 
-  const save = useCallback((input: object, outcome: CalcOutcome) => {
-    setSnapshots((prev) => {
-      if (prev.length >= MAX_SNAPSHOTS) return prev;
-      return [
-        ...prev,
-        {
-          id: createId(),
-          label: nextLabel(prev),
-          createdAt: Date.now(),
-          input: { ...input },
-          outcome,
-        },
-      ];
-    });
-  }, []);
+  // 启动时从服务端同步；服务端为空而本地有旧数据时，把本地快照补传
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const remote = await fetchSnapshots(calculatorKey);
+      if (cancelled || remote === null) return;
+      if (remote.length > 0) {
+        setSnapshots(remote);
+        writeHistory(calculatorKey, remote);
+      } else {
+        for (const snapshot of readHistory(calculatorKey)) {
+          await pushSnapshot(calculatorKey, snapshot);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [calculatorKey]);
+
+  const save = useCallback(
+    (input: object, outcome: CalcOutcome) => {
+      const current = snapshotsRef.current;
+      if (current.length >= MAX_SNAPSHOTS) return;
+      const snapshot: CalcSnapshot = {
+        id: createId(),
+        label: nextLabel(current),
+        createdAt: Date.now(),
+        input: { ...input },
+        outcome,
+      };
+      const next = [...current, snapshot];
+      snapshotsRef.current = next;
+      setSnapshots(next);
+      void pushSnapshot(calculatorKey, snapshot);
+    },
+    [calculatorKey],
+  );
 
   const remove = useCallback((id: string) => {
-    setSnapshots((prev) => prev.filter((item) => item.id !== id));
+    const next = snapshotsRef.current.filter((item) => item.id !== id);
+    snapshotsRef.current = next;
+    setSnapshots(next);
+    void deleteSnapshot(id);
   }, []);
 
   const clear = useCallback(() => {
+    snapshotsRef.current = [];
     setSnapshots([]);
-  }, []);
+    void clearSnapshots(calculatorKey);
+  }, [calculatorKey]);
 
   return { snapshots, save, remove, clear };
 }
@@ -156,5 +187,21 @@ export function readAllHistory(): Array<{
     key,
     name: CALCULATOR_NAMES[key],
     snapshots: readHistory(key),
+  }));
+}
+
+/** 历史记录页用：优先从服务端拉取并分组，失败时回退本地缓存 */
+export async function fetchAllHistory(): Promise<
+  Array<{ key: CalculatorKey; name: string; snapshots: CalcSnapshot[] }>
+> {
+  const remote = await fetchSnapshots();
+  if (remote === null) return readAllHistory();
+  const list = remote as Array<CalcSnapshot & { calculatorKey?: string }>;
+  return (Object.keys(CALCULATOR_NAMES) as CalculatorKey[]).map((key) => ({
+    key,
+    name: CALCULATOR_NAMES[key],
+    snapshots: list
+      .filter((item) => item.calculatorKey === key)
+      .map(({ calculatorKey: _calculatorKey, ...snapshot }) => snapshot),
   }));
 }

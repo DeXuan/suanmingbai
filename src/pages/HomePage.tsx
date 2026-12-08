@@ -188,7 +188,7 @@ export default function HomePage(): ReactNode {
         </h1>
         <p>
           覆盖医保、公积金、个税、养老金等 15 类高频场景。所有参数标注来源，
-          全部在浏览器本地完成，输入不留存、不上传。
+          计算在浏览器本地完成，方案快照仅保存于本站数据库、不向第三方发送。
         </p>
         <div className={styles.meta}>
           <span>15 个计算器</span>
@@ -197,7 +197,7 @@ export default function HomePage(): ReactNode {
           <span className={styles.dot}>·</span>
           <span>参数标注来源</span>
           <span className={styles.dot}>·</span>
-          <span>零网络请求</span>
+          <span>同源 API</span>
         </div>
       </section>
 
@@ -264,16 +264,16 @@ export default function HomePage(): ReactNode {
         <h2>为什么可以放心用</h2>
         <div className={styles.promiseGrid}>
           <div>
-            <strong>纯本地计算</strong>
-            <p>所有公式在浏览器执行，页面禁止一切外部网络请求（CSP connect-src none）。</p>
+            <strong>浏览器内计算</strong>
+            <p>所有公式在浏览器执行；页面仅允许同源 API 请求（CSP connect-src self）。</p>
           </div>
           <div>
             <strong>口径标注来源</strong>
             <p>每个参数都注明出处文章，结果附口径说明，不做无依据的推断。</p>
           </div>
           <div>
-            <strong>不收集输入</strong>
-            <p>没有账号、没有埋点、没有分析 SDK。刷新页面后输入即消失。</p>
+            <strong>匿名存储</strong>
+            <p>无需账号，匿名 Cookie 区分数据；无埋点、无第三方分析 SDK，可随时清空。</p>
           </div>
         </div>
       </section>
